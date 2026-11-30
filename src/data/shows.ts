@@ -11,8 +11,12 @@ export type Show = {
   episodes: number;
 };
 
+<<<<<<< HEAD
 // Placeholder catalog. Pages read it through src/lib/catalog.ts, so it can be
 // replaced with a database or API later without touching the pages.
+=======
+// Placeholder catalog. Replace with real data from an API or database later.
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 export const shows: Show[] = [
   { id: "starlight-sprouts", title: "Starlight Sprouts", description: "Tiny seedlings learn to grow under a magical night sky.", ageGroup: "2-4", category: "Learning", emoji: "🌱", gradient: "from-emerald-400 to-teal-600", episodes: 20 },
   { id: "bubble-bay", title: "Bubble Bay", description: "An octopus and her friends explore the colorful reef.", ageGroup: "2-4", category: "Adventure", emoji: "🐙", gradient: "from-sky-400 to-blue-600", episodes: 26 },
@@ -26,3 +30,8 @@ export const shows: Show[] = [
   { id: "dragon-academy", title: "Dragon Academy", description: "A new student learns to ride her very first dragon.", ageGroup: "8-12", category: "Fantasy", emoji: "🐉", gradient: "from-orange-400 to-red-700", episodes: 20 },
   { id: "the-treehouse-club", title: "The Treehouse Club", description: "Neighborhood friends and their big backyard plans.", ageGroup: "8-12", category: "Comedy", emoji: "🌳", gradient: "from-yellow-400 to-lime-600", episodes: 14 },
 ];
+<<<<<<< HEAD
+=======
+
+export const featured = shows.find((s) => s.id === "rocket-rascals")!;
+>>>>>>> f641048c02438f59017f875af74acca55158ab97

@@ -39,6 +39,7 @@ This README is the project log. It covers how the app is set up, what it does, h
 - **Browse page** (`/`) with a sticky header, a featured "hero" show, and side-scrolling rows of shows.
 - **Rows by age group:** Ages 2-4, 5-7 and 8-12.
 - **Rows by category:** Learning and Adventure.
+<<<<<<< HEAD
 - **Row arrows:** big left/right buttons page through a row (on screens wider than a phone; phones swipe). Cards snap into place. Each row has a "See all" link.
 - **Show cards** link to the show's page. They grow and get a highlight ring on hover or keyboard focus. Each one shows the category and episode count.
 - **Show pages** (`/show/[id]`): banner with age group, category and episode count, a Play button (disabled until video exists), "+ My List", and a "More like this" row.
@@ -51,6 +52,13 @@ This README is the project log. It covers how the app is set up, what it does, h
 - **Kid-friendly look:** dark indigo background, bright colors, and the rounded Nunito font.
 
 **Not built yet:** video playback, profiles, sign-in, parental controls, search. See the [Roadmap](#roadmap).
+=======
+- **Show cards** grow and get a highlight ring on hover. Each one shows the category and episode count.
+- **Placeholder catalog** in `src/data/shows.ts`. Each show's poster is an emoji on a gradient, so the app has no image files yet.
+- **Kid-friendly look:** dark indigo background, bright colors, and the rounded Nunito font.
+
+**Not built yet:** video playback, profiles, sign-in, parental controls. See the [Roadmap](#roadmap).
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 
 ## Project structure
 
@@ -58,6 +66,7 @@ This README is the project log. It covers how the app is set up, what it does, h
 kids-stream/
 ├── src/
 │   ├── app/
+<<<<<<< HEAD
 │   │   ├── layout.tsx            # Root layout: font, header, page metadata
 │   │   ├── page.tsx              # Home/browse page
 │   │   ├── not-found.tsx         # Friendly 404 page
@@ -80,6 +89,18 @@ kids-stream/
 │   │   └── my-list.ts            # useMyList() hook (localStorage, per profile)
 │   └── data/
 │       └── shows.ts              # Show type + placeholder catalog
+=======
+│   │   ├── layout.tsx      # Root layout: font, page metadata
+│   │   ├── page.tsx        # Home/browse page
+│   │   └── globals.css     # Tailwind import + global theme
+│   ├── components/
+│   │   ├── Header.tsx      # Logo, age-group nav, profile avatar
+│   │   ├── Hero.tsx        # Featured show banner
+│   │   ├── ShowRow.tsx     # Titled side-scrolling row of shows
+│   │   └── ShowCard.tsx    # Single show tile
+│   └── data/
+│       └── shows.ts        # Show type + placeholder catalog
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 ├── public/                 # Static assets
 ├── next.config.ts
 ├── tsconfig.json
@@ -170,6 +191,7 @@ sudo apt install -y nodejs git nginx
 sudo npm install -g pm2
 ```
 
+<<<<<<< HEAD
 Lock the server down:
 ```bash
 # Firewall: only SSH and web traffic in (the security group does this too; this is a second layer)
@@ -182,14 +204,20 @@ sudo sshd -T | grep passwordauthentication
 - Never put AWS access keys on the server. If the app needs AWS (e.g. S3 later), attach an **IAM role** to the instance instead.
 - Keep secrets in **AWS SSM Parameter Store** or a `.env` file on the server only. `.env*` files are git-ignored.
 
+=======
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 ### 3. Get the app and build it
 ```bash
 git clone https://github.com/Carolit27/kids-stream.git
 cd kids-stream
 npm ci
 npm run build
+<<<<<<< HEAD
 # Listen on 127.0.0.1 only, so port 3000 can't be reached from the internet. Nginx is the only way in.
 pm2 start npm --name kids-stream -- start -- -H 127.0.0.1
+=======
+pm2 start npm --name kids-stream -- start   # serves on port 3000
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 pm2 save && pm2 startup                     # restart the app on reboot
 ```
 
@@ -199,10 +227,16 @@ pm2 save && pm2 startup                     # restart the app on reboot
 server {
     listen 80;
     server_name _;   # replace with your domain when you have one
+<<<<<<< HEAD
     server_tokens off;   # don't reveal the Nginx version
 
     location / {
         proxy_pass http://127.0.0.1:3000;
+=======
+
+    location / {
+        proxy_pass http://localhost:3000;
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -222,6 +256,7 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx -d yourdomain.com
 ```
+<<<<<<< HEAD
 Certbot adds a `listen 443 ssl` server block and redirects HTTP to HTTPS. Once HTTPS works, add **HSTS** to that 443 block so browsers always use HTTPS for the site, then reload Nginx:
 ```nginx
 add_header Strict-Transport-Security "max-age=31536000" always;
@@ -229,6 +264,8 @@ add_header Strict-Transport-Security "max-age=31536000" always;
 Don't add HSTS before HTTPS works. Browsers remember it, and the site would be unreachable over plain HTTP.
 
 When posters or videos are served from CloudFront, add its domain to `img-src` and `media-src` in the Content Security Policy in `next.config.ts`, or the browser will block them.
+=======
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 
 ### 6. Deploying updates
 ```bash
@@ -258,6 +295,7 @@ Don't store video files on the EC2 instance. Put them in **Amazon S3** and serve
 - `New major version of npm available`: optional. Upgrade with `npm install -g npm@latest`.
 - Next.js telemetry notice: see [Configuration](#configuration) to turn it off.
 
+<<<<<<< HEAD
 ### 5. Unknown show pages return status 200, not 404
 - **Symptom:** `/show/does-not-exist` shows the friendly 404 page, but the HTTP status is 200.
 - **Cause:** `cacheComponents` is on in `next.config.ts`, so pages are partially prerendered. The header is sent before the page learns the show doesn't exist, and the status can't change after that. This is documented Next.js behavior.
@@ -272,6 +310,14 @@ Don't store video files on the EC2 instance. Put them in **Amazon S3** and serve
 - [x] "My List" (saved in the browser for now)
 - [ ] Continue watching
 - [ ] Search (only within the approved catalog)
+=======
+## Roadmap
+
+- [ ] Show detail pages and a video player
+- [ ] A profile for each child, with filtering by age
+- [ ] Parental controls (PIN, screen-time limits)
+- [ ] "My List" and continue watching
+>>>>>>> f641048c02438f59017f875af74acca55158ab97
 - [ ] Backend and database for the catalog and user accounts
 - [ ] Deploy to AWS EC2 (see [Deploying to AWS EC2](#deploying-to-aws-ec2))
 - [ ] Video storage on S3 and delivery through CloudFront
